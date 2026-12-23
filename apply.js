@@ -1,6 +1,6 @@
 // Where applications are sent: the web app URL from google-apps-script/Code.gs.
-// While this is empty the form checks answers but sends nothing.
-const ENDPOINT = '';
+// If this is emptied, the form checks answers but sends nothing.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwAnbSVhlnqA-abZE8VF363FIMIXTnUy-z1ZTKB2ab28I-ApD3PohvsPPovJIrk_Bym/exec';
 
 {
   const form = document.getElementById('apply');
