@@ -81,6 +81,8 @@ textarea { resize: vertical; }
 main input:focus-visible, main textarea:focus-visible { outline-color: var(--blue); }
 .reveal { margin-top: 14px; }
 .send .fields { grid-column: 2; justify-items: start; gap: 22px; }
+#tour .btn { margin-top: 14px; }
+#tour .btn:hover { background: var(--black); color: var(--white); }
 #status { padding: 16px 20px; border-radius: 10px; background: var(--blue); color: var(--white); font-weight: 500; }
 .trap { position: absolute; left: -9999px; }
 [hidden] { display: none !important; }

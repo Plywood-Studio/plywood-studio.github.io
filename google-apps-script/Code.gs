@@ -82,7 +82,10 @@ function doPost(e) {
       console.error('Slack alert failed: ' + error);
     }
   }
-  return reply({ ok: true });
+  // Only people who have applied get the tour booking link. Set it as TOUR_URL in Script properties,
+  // not here, because this file is public.
+  const tour = PropertiesService.getScriptProperties().getProperty('TOUR_URL');
+  return reply(tour ? { ok: true, tour: tour } : { ok: true });
 }
 
 // Contact details and demographic answers are left out on purpose: they stay in the Sheet.
