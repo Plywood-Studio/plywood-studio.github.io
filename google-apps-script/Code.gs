@@ -114,3 +114,33 @@ function sendAlert(get) {
 function testAlert() {
   sendAlert(name => 'TEST ' + name);
 }
+
+function save(sheet, fields, id, now, get) {
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  const absent = ['Application ID', 'Submitted'].concat(Object.keys(fields)).filter(h => !headers.includes(h));
+  if (absent.length) throw new Error(sheet.getName() + ' is missing columns: ' + absent.join(', '));
+
+  // The same application sent twice (a retry after a dropped connection) is saved once.
+  const last = sheet.getLastRow();
+  if (last > 1) {
+    const ids = sheet.getRange(2, headers.indexOf('Application ID') + 1, last - 1, 1).getValues();
+    if (ids.some(row => String(row[0]) === id)) return false;
+  }
+
+  // The leading apostrophe keeps every answer as plain text, so nothing can run as a formula.
+  const text = value => value ? "'" + value : '';
+  const row = headers.map(h =>
+    h === 'Application ID' ? text(id) : h === 'Submitted' ? now : fields[h] ? text(get(fields[h])) : '');
+  if (last === sheet.getMaxRows()) sheet.insertRowsAfter(last, 100);
+  sheet.getRange(last + 1, 1, 1, row.length).setValues([row]);
+  return true;
+}
+
+// Opening the web app URL in a browser shows this.
+function doGet() {
+  return ContentService.createTextOutput('The Plywood Studio application form is connected.');
+}
+
+function reply(result) {
+  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
+}
