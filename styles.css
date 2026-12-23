@@ -17,6 +17,11 @@ a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 .band { padding: clamp(48px, 7vw, 96px) max(16px, 5vw, calc((100vw - 1240px) / 2)); }
+/* White line between sections. Its uneven edges are traced from the letters of the Studio logo. */
+.band { position: relative; }
+.hero::after, .apply-head::after, .how::before, .how::after, footer.band::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 16px; background: url(assets/divider.svg) repeat-x; pointer-events: none; }
+.hero::after, .apply-head::after, .how::after { bottom: -8px; }
+.how::before, footer.band::before { top: -8px; }
 .dark { background: var(--char); color: var(--white); }
 .blue { background: var(--blue); color: var(--white); }
 .orange-bg { background: var(--orange); }
