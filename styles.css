@@ -41,9 +41,9 @@ a { color: inherit; text-underline-offset: 4px; }
 .when { margin-top: 12px; font-size: 21px; }
 .how li p { margin-top: 10px; }
 .dot { display: grid; place-items: center; width: min(100%, 210px); aspect-ratio: 1; margin-bottom: 26px; background: center / contain no-repeat; color: var(--white); font: 700 76px/1 var(--head); }
-.dot.red { background-image: url(assets/dot-red.svg); }
-.dot.orange { background-image: url(assets/dot-orange.svg); color: var(--black); }
-.dot.blue { background: url(assets/dot-blue.svg) center / contain no-repeat; }
+.dot.red { background-image: url(assets/dot-red.png); }
+.dot.orange { background-image: url(assets/dot-orange.png); color: var(--black); }
+.dot.blue { background: url(assets/dot-blue.png) center / contain no-repeat; }
 .tiers .price { font-size: clamp(40px, 7.6vw, 96px); margin-top: 12px; }
 .tiers .split { align-items: end; }
 
