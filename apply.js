@@ -45,7 +45,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAY6xwgcG1czeLeo-I9rH
       form.reset();
       applicationId = newId();
       reveal();
-      say('Thank you. We have your application, and our team will be in touch to set up an interview.', result.tour);
+      say('Thank you. We have your application. ' + (result.tour ? 'Next, book your tour of Plywood Place.' : 'Our team will be in touch.'), result.tour);
     } catch (error) {
       console.error(error);
       say("Your application didn't go through. Your answers are still here, so please try again.");

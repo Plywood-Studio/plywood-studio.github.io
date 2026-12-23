@@ -8,12 +8,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Inter+Tight:wght@700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="band dark apply-head">
   <div class="bar"><a href="index.html"><img src="assets/plywood-studio-logo.png" alt="Plywood Studio home" width="232" height="29"></a></div>
-  <div class="split"><h1>Apply to Studio</h1><p>About five minutes. Not sure which tier fits? We'll choose it together at your interview. Scholarships are available.</p></div>
+  <div class="split"><h1>Apply to Studio</h1><p>About five minutes. Not sure which tier fits? We'll help you choose. Scholarships are available.</p></div>
 </header>
 <main class="band">
 <form id="apply" method="post">
@@ -93,10 +93,10 @@
 </div></section>
 <div class="trap" aria-hidden="true"><label for="company_fax">Leave this empty</label><input id="company_fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="part send"><div class="fields">
-<p>Once you apply, our team will review your application and set up an interview.</p>
+<p>Once you apply, you can book a tour of Plywood Place.</p>
 <button class="btn black" id="send" type="submit">Send application</button>
 <p id="status" role="status" tabindex="-1" hidden></p>
-<div id="tour" hidden><p>Want to see Plywood Place while you wait?</p><a class="btn" id="tour-link" target="_blank" rel="noopener">Book a tour</a></div>
+<div id="tour" hidden><a class="btn" id="tour-link" target="_blank" rel="noopener">Book a tour</a></div>
 </div></div>
 </form>
 </main>
@@ -110,7 +110,7 @@
     <a href="https://www.instagram.com/plywoodpeople/">Instagram</a>
   </nav>
 </footer>
-<script src="apply.js"></script>
+<script src="apply.js?v=2"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
 </body>
