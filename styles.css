@@ -30,6 +30,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .split p { font-size: 19px; }
 .bar { display: flex; justify-content: space-between; align-items: center; }
 .bar a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+.plywood { width: 132px; }
 .btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border: 0; border-radius: 27px; background: var(--orange); color: var(--black); font: 700 18px/1 var(--body); text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--white); }
 .btn.black { background: var(--black); color: var(--white); }
