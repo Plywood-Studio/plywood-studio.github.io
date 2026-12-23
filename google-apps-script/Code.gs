@@ -104,6 +104,7 @@ function sendAlert(get) {
       text: headline,
       blocks: [
         block(headline),
+        block('Approve by reacting :white_check_mark: on THIS message, not in the thread. Two approvals moves it to interview.'),
         block('*What it does:* ' + safe('what')),
         block('*Where it is today:* ' + safe('stage')),
         block('*Goal for the next 6 months:* ' + safe('goal')),
