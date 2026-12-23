@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply to Plywood Studio</title>
+<meta name="claude:search" content="Application form for Plywood Studio. A founder answers questions about themselves, their venture, impact goals and preferred tier on one page. White form with charcoal header and red, orange and blue dots.">
+<meta name="description" content="Apply to Plywood Studio. One page, about five minutes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Inter+Tight:wght@700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band dark apply-head">
+  <div class="bar"><a href="index.html"><img src="assets/plywood-studio-white.svg" alt="Plywood Studio home" width="232" height="30"></a></div>
+  <div class="split"><h1>Apply to Studio</h1><p>About five minutes. Not sure which tier fits? We'll choose it together at your interview. Scholarships are available.</p></div>
+</header>
+<main class="band">
+<form id="apply">
+<section class="part"><h2><img src="assets/dot-red.svg" alt="" width="26" height="26">About you</h2><div class="fields">
+<div class="pair"><div class="field "><label for="first_name">First name</label><input id="first_name" name="first_name" type="text" required autocomplete="given-name"></div>
+<div class="field "><label for="last_name">Last name</label><input id="last_name" name="last_name" type="text" required autocomplete="family-name"></div>
+<div class="field "><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+<div class="field "><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="field "><label for="zip">ZIP code</label><input id="zip" name="zip" type="text" required autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="Five-digit ZIP code"></div>
+</div><div class="optional"><h3>Optional questions</h3><p>Your answers help us understand who Studio serves and report to our funders. They aren't used to decide on your application.</p>
+<fieldset class="field"><legend>Gender</legend><div class="opts">
+<label class="opt"><input type="radio" id="gender-0" name="gender" value="Woman"><span>Woman</span></label>
+<label class="opt"><input type="radio" id="gender-1" name="gender" value="Man"><span>Man</span></label>
+<label class="opt"><input type="radio" id="gender-2" name="gender" value="Nonbinary"><span>Nonbinary</span></label>
+<label class="opt"><input type="radio" id="gender-3" name="gender" value="Prefer to self-describe" data-reveals="gender_self-wrap"><span>Prefer to self-describe</span></label>
+<label class="opt"><input type="radio" id="gender-4" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+</div><div class="reveal" id="gender_self-wrap" hidden><label for="gender_self">How do you describe your gender?</label><input id="gender_self" name="gender_self" type="text"></div>
+</fieldset>
+<fieldset class="field"><legend>Race or ethnicity</legend><small>Select all that apply.</small><div class="opts">
+<label class="opt"><input type="checkbox" id="race-0" name="race" value="Asian"><span>Asian</span></label>
+<label class="opt"><input type="checkbox" id="race-1" name="race" value="Black or African American"><span>Black or African American</span></label>
+<label class="opt"><input type="checkbox" id="race-2" name="race" value="Hispanic or Latino"><span>Hispanic or Latino</span></label>
+<label class="opt"><input type="checkbox" id="race-3" name="race" value="Middle Eastern or North African"><span>Middle Eastern or North African</span></label>
+<label class="opt"><input type="checkbox" id="race-4" name="race" value="Native American or Alaska Native"><span>Native American or Alaska Native</span></label>
+<label class="opt"><input type="checkbox" id="race-5" name="race" value="Native Hawaiian or Pacific Islander"><span>Native Hawaiian or Pacific Islander</span></label>
+<label class="opt"><input type="checkbox" id="race-6" name="race" value="White"><span>White</span></label>
+<label class="opt"><input type="checkbox" id="race-7" name="race" value="Prefer to self-describe" data-reveals="race_self-wrap"><span>Prefer to self-describe</span></label>
+<label class="opt"><input type="checkbox" id="race-8" name="race" value="Prefer not to say"><span>Prefer not to say</span></label>
+</div><div class="reveal" id="race_self-wrap" hidden><label for="race_self">How do you describe your race or ethnicity?</label><input id="race_self" name="race_self" type="text"></div>
+</fieldset>
+<fieldset class="field"><legend>Age range</legend><div class="opts">
+<label class="opt"><input type="radio" id="age-0" name="age" value="Under 25"><span>Under 25</span></label>
+<label class="opt"><input type="radio" id="age-1" name="age" value="25 to 34"><span>25 to 34</span></label>
+<label class="opt"><input type="radio" id="age-2" name="age" value="35 to 44"><span>35 to 44</span></label>
+<label class="opt"><input type="radio" id="age-3" name="age" value="45 to 54"><span>45 to 54</span></label>
+<label class="opt"><input type="radio" id="age-4" name="age" value="55+"><span>55+</span></label>
+<label class="opt"><input type="radio" id="age-5" name="age" value="Prefer not to say"><span>Prefer not to say</span></label>
+</div></fieldset>
+<fieldset class="field"><legend>Veteran?</legend><div class="opts">
+<label class="opt"><input type="radio" id="veteran-0" name="veteran" value="Yes"><span>Yes</span></label>
+<label class="opt"><input type="radio" id="veteran-1" name="veteran" value="No"><span>No</span></label>
+<label class="opt"><input type="radio" id="veteran-2" name="veteran" value="Prefer not to say"><span>Prefer not to say</span></label>
+</div></fieldset>
+<fieldset class="field"><legend>First business?</legend><div class="opts">
+<label class="opt"><input type="radio" id="first_business-0" name="first_business" value="Yes"><span>Yes</span></label>
+<label class="opt"><input type="radio" id="first_business-1" name="first_business" value="No"><span>No</span></label>
+</div></fieldset>
+</div></div></section>
+<section class="part"><h2><img src="assets/dot-orange.svg" alt="" width="26" height="26">Your venture</h2><div class="fields">
+<div class="field "><label for="venture">Venture name</label><input id="venture" name="venture" type="text" required autocomplete="organization"></div>
+<div class="field "><label for="website">Website or social link <i>optional</i></label><input id="website" name="website" type="text"></div>
+<div class="field "><label for="what">What does it do, and for whom?</label><small id="what-hint">One or two sentences.</small><textarea id="what" name="what" rows="3" aria-describedby="what-hint" required></textarea></div>
+<fieldset class="field"><legend>Where is your venture today?</legend><div class="opts stack">
+<label class="opt"><input type="radio" id="stage-0" name="stage" value="Still shaping the idea, no customers yet" required><span>Still shaping the idea, no customers yet</span></label>
+<label class="opt"><input type="radio" id="stage-1" name="stage" value="Launched, with first customers or users" required><span>Launched, with first customers or users</span></label>
+<label class="opt"><input type="radio" id="stage-2" name="stage" value="Steady revenue, working on growth" required><span>Steady revenue, working on growth</span></label>
+<label class="opt"><input type="radio" id="stage-3" name="stage" value="Established and scaling" required><span>Established and scaling</span></label>
+</div></fieldset>
+<fieldset class="field"><legend>What was your revenue in the last 12 months?</legend><small>Count earned income plus grants or donations. Don&#x27;t count money from investors.</small><div class="opts">
+<label class="opt"><input type="radio" id="revenue-0" name="revenue" value="$0, pre-revenue" required><span>$0, pre-revenue</span></label>
+<label class="opt"><input type="radio" id="revenue-1" name="revenue" value="Under $25K" required><span>Under $25K</span></label>
+<label class="opt"><input type="radio" id="revenue-2" name="revenue" value="$25K to $100K" required><span>$25K to $100K</span></label>
+<label class="opt"><input type="radio" id="revenue-3" name="revenue" value="$100K to $250K" required><span>$100K to $250K</span></label>
+<label class="opt"><input type="radio" id="revenue-4" name="revenue" value="$250K to $1M" required><span>$250K to $1M</span></label>
+<label class="opt"><input type="radio" id="revenue-5" name="revenue" value="Over $1M" required><span>Over $1M</span></label>
+</div></fieldset>
+<fieldset class="field"><legend>How many people work on it, including you?</legend><small>Count contractors too.</small><div class="opts">
+<label class="opt"><input type="radio" id="team-0" name="team" value="Just me" required><span>Just me</span></label>
+<label class="opt"><input type="radio" id="team-1" name="team" value="2 to 5" required><span>2 to 5</span></label>
+<label class="opt"><input type="radio" id="team-2" name="team" value="6 to 10" required><span>6 to 10</span></label>
+<label class="opt"><input type="radio" id="team-3" name="team" value="11+" required><span>11+</span></label>
+</div></fieldset>
+</div></section>
+<section class="part"><h2><img src="assets/dot-blue.svg" alt="" width="26" height="26">Impact and goals</h2><div class="fields">
+<div class="field "><label for="impact">What impact do you want to make with your venture?</label><small id="impact-hint">Who does it help, and how?</small><textarea id="impact" name="impact" rows="3" aria-describedby="impact-hint" required></textarea></div>
+<div class="field "><label for="goal">What&#x27;s the most important thing you want to get done in the next 6 months?</label><textarea id="goal" name="goal" rows="3" required></textarea></div>
+</div></section>
+<section class="part"><h2><img src="assets/dot-red.svg" alt="" width="26" height="26">Fit</h2><div class="fields">
+<fieldset class="field"><legend>Which tier interests you?</legend><div class="opts stack">
+<label class="opt"><input type="radio" id="tier-0" name="tier" value="Community, $99/month" required><span>Community, $99/month<small>The Journey map and workmates in the building</small></span></label>
+<label class="opt"><input type="radio" id="tier-1" name="tier" value="Connector, $199/month" required><span>Connector, $199/month<small>A facilitator, plus meetings after the Team-Up</small></span></label>
+<label class="opt"><input type="radio" id="tier-2" name="tier" value="All Access, $499/month" required><span>All Access, $499/month<small>A facilitator and advisors, plus meetings after the Team-Up</small></span></label>
+<label class="opt"><input type="radio" id="tier-3" name="tier" value="Not sure yet" required><span>Not sure yet<small>Let&#x27;s decide together</small></span></label>
+</div></fieldset>
+<fieldset class="field"><legend>Studio meets every Tuesday at 9:00 am. Can you make that work?</legend><small>1 hour 15 minutes for Community, 2.5 hours for Connector and All Access.</small><div class="opts">
+<label class="opt"><input type="radio" id="tuesdays-0" name="tuesdays" value="Yes" required><span>Yes</span></label>
+<label class="opt"><input type="radio" id="tuesdays-1" name="tuesdays" value="Yes, but it&#x27;ll be a stretch" required><span>Yes, but it&#x27;ll be a stretch</span></label>
+<label class="opt"><input type="radio" id="tuesdays-2" name="tuesdays" value="Not right now" required><span>Not right now</span></label>
+</div></fieldset>
+<fieldset class="field"><legend>How much of a challenge would the monthly cost be for you?</legend><div class="opts stack">
+<label class="opt"><input type="radio" id="cost-0" name="cost" value="Not a challenge" required><span>Not a challenge</span></label>
+<label class="opt"><input type="radio" id="cost-1" name="cost" value="Some challenge" required><span>Some challenge</span></label>
+<label class="opt"><input type="radio" id="cost-2" name="cost" value="Major challenge, I&#x27;d like to be considered for a scholarship" required><span>Major challenge, I&#x27;d like to be considered for a scholarship</span></label>
+</div></fieldset>
+<div class="field "><label for="offer">What could you bring to other founders in the room?</label><small id="offer-hint">Studio runs on &quot;Strength Getting Stronger&quot;: builders help each other.</small><textarea id="offer" name="offer" rows="3" aria-describedby="offer-hint" required></textarea></div>
+<fieldset class="field"><legend>How did you hear about Plywood Studio?</legend><div class="opts">
+<label class="opt"><input type="radio" id="heard-0" name="heard" value="Instagram" required><span>Instagram</span></label>
+<label class="opt"><input type="radio" id="heard-1" name="heard" value="LinkedIn" required><span>LinkedIn</span></label>
+<label class="opt"><input type="radio" id="heard-2" name="heard" value="Plywood email" required><span>Plywood email</span></label>
+<label class="opt"><input type="radio" id="heard-3" name="heard" value="Plywood event" required><span>Plywood event</span></label>
+<label class="opt"><input type="radio" id="heard-4" name="heard" value="Plywood Place" required><span>Plywood Place</span></label>
+<label class="opt"><input type="radio" id="heard-5" name="heard" value="Web search" required><span>Web search</span></label>
+<label class="opt"><input type="radio" id="heard-6" name="heard" value="Referred by someone" required data-reveals="referrer-wrap"><span>Referred by someone</span></label>
+<label class="opt"><input type="radio" id="heard-7" name="heard" value="Other" required data-reveals="heard_other-wrap"><span>Other</span></label>
+</div><div class="reveal" id="referrer-wrap" hidden><label for="referrer">Who referred you?</label><input id="referrer" name="referrer" type="text"></div>
+<div class="reveal" id="heard_other-wrap" hidden><label for="heard_other">Where did you hear about us?</label><input id="heard_other" name="heard_other" type="text"></div>
+</fieldset>
+</div></section>
+<div class="part send"><div class="fields">
+<p>Once you apply, our team will review your application and set up an interview.</p>
+<button class="btn black" id="send" type="submit">Send application</button>
+<p id="status" role="status" tabindex="-1" hidden></p>
+</div></div>
+</form>
+</main>
+<footer class="band">
+  <img src="assets/plywood-studio-white.svg" alt="Plywood Studio" width="232" height="30">
+  <p>Plywood equips leaders, founders, and organizations to multiply their impact.</p>
+  <p>Monday to Thursday, 8:30am to 5:30pm<br>Friday, 8:30am to 5:00pm</p>
+  <nav aria-label="Plywood People">
+    <a href="https://www.plywoodpeople.com/home">Plywood People</a>
+    <a href="https://www.plywoodpeople.com/contact-us">Contact</a>
+    <a href="https://www.instagram.com/plywoodpeople/">Instagram</a>
+  </nav>
+</footer>
+<script src="apply.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>
