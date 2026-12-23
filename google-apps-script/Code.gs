@@ -39,8 +39,10 @@ const TABS = {
   }
 };
 
+// Revenue, team size, tier, Tuesdays, cost and what they could bring are not on the form right now.
+// Their columns stay in the Sheet, blank, and fill in again if the questions return to apply.html.
 const REQUIRED = ['application_id', 'first_name', 'last_name', 'email', 'phone', 'zip', 'venture', 'what', 'stage',
-  'revenue', 'team', 'impact', 'goal', 'tier', 'tuesdays', 'cost', 'offer', 'heard'];
+  'impact', 'goal', 'heard'];
 
 function doPost(e) {
   const answers = (e && e.parameters) || {};
