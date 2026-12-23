@@ -8,7 +8,8 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAY6xwgcG1czeLeo-I9rH
   const send = document.getElementById('send');
   // The claude.ai preview can't send to other sites, so it only checks answers.
   const preview = !ENDPOINT || location.hostname.endsWith('.claudeusercontent.com');
-  const newId = () => crypto.randomUUID();
+  // Not crypto.randomUUID(), which is missing when the page is opened over plain http.
+  const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(n => n.toString(16).padStart(2, '0')).join('');
   let applicationId = newId();
 
   // Show the follow-up box for "self-describe", "referred by" and "other".
