@@ -82,6 +82,7 @@ main input:focus-visible, main textarea:focus-visible { outline-color: var(--blu
 .reveal { margin-top: 14px; }
 .send .fields { grid-column: 2; justify-items: start; gap: 22px; }
 #status { padding: 16px 20px; border-radius: 10px; background: var(--blue); color: var(--white); font-weight: 500; }
+.trap { position: absolute; left: -9999px; }
 [hidden] { display: none !important; }
 
 @media (max-width: 640px) {

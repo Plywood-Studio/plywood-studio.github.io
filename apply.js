@@ -1,10 +1,15 @@
-// Where applications are sent. While this is empty the form checks answers but sends nothing.
+// Where applications are sent: the web app URL from google-apps-script/Code.gs.
+// While this is empty the form checks answers but sends nothing.
 const ENDPOINT = '';
 
 {
   const form = document.getElementById('apply');
   const status = document.getElementById('status');
   const send = document.getElementById('send');
+  // The claude.ai preview can't send to other sites, so it only checks answers.
+  const preview = !ENDPOINT || location.hostname.endsWith('.claudeusercontent.com');
+  const newId = () => crypto.randomUUID();
+  let applicationId = newId();
 
   // Show the follow-up box for "self-describe", "referred by" and "other".
   const reveal = () => form.querySelectorAll('[data-reveals]').forEach(input => {
@@ -19,18 +24,23 @@ const ENDPOINT = '';
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!ENDPOINT) {
+    if (preview) {
       say('Every required answer is filled in. This is a preview, so nothing was sent.');
       return;
     }
     send.disabled = true;
     try {
-      const reply = await fetch(ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!reply.ok) throw new Error(reply.status);
+      const answers = new URLSearchParams(new FormData(form));
+      answers.set('application_id', applicationId); // Unchanged on a retry, so it is saved once.
+      const reply = await fetch(ENDPOINT, { method: 'POST', body: answers });
+      const result = await reply.json();
+      if (!result.ok) throw new Error(result.error);
       form.reset();
+      applicationId = newId();
       reveal();
       say('Thank you. We have your application, and our team will be in touch to set up an interview.');
-    } catch {
+    } catch (error) {
+      console.error(error);
       say("Your application didn't go through. Your answers are still here, so please try again.");
     }
     send.disabled = false;
