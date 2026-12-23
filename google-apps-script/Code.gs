@@ -44,9 +44,9 @@ const TABS = {
 const REQUIRED = ['application_id', 'first_name', 'last_name', 'email', 'phone', 'zip', 'venture', 'what', 'stage',
   'impact', 'goal', 'heard'];
 
-// Each new application emails the person who deployed this script. To alert other people instead,
-// open Project Settings > Script properties and add ALERT_EMAILS with addresses separated by commas.
-// Addresses live there, not here, because this file is public on GitHub.
+// Each new application posts a message to Slack. Setup: create a Slack incoming webhook, then in
+// Project Settings > Script properties add SLACK_WEBHOOK_URL with its address.
+// Never put that address in this file: it is public on GitHub, and anyone who has it can post to the channel.
 
 function doPost(e) {
   const answers = (e && e.parameters) || {};
@@ -74,65 +74,43 @@ function doPost(e) {
     lock.releaseLock();
   }
 
-  // The application is already saved, so a failed email never fails the application.
+  // The application is already saved, so a failed alert never fails the application.
   if (isNew) {
     try {
       sendAlert(get);
     } catch (error) {
-      console.error('Alert email failed: ' + error);
+      console.error('Slack alert failed: ' + error);
     }
   }
   return reply({ ok: true });
 }
 
-// Demographic answers are left out on purpose.
+// Contact details and demographic answers are left out on purpose: they stay in the Sheet.
 function sendAlert(get) {
-  const to = PropertiesService.getScriptProperties().getProperty('ALERT_EMAILS') || Session.getEffectiveUser().getEmail();
-  const line = name => get(name).replace(/\s+/g, ' ');
-  MailApp.sendEmail({
-    to: to,
-    subject: ('New Studio application: ' + line('first_name') + ' ' + line('last_name') + ', ' + line('venture')).slice(0, 200),
-    body: [
-      line('first_name') + ' ' + line('last_name') + ' applied to Plywood Studio.',
-      'Venture: ' + line('venture') + '\nWhat it does: ' + get('what') + '\nWhere it is today: ' + get('stage'),
-      'Goal for the next 6 months: ' + get('goal'),
-      'Email: ' + line('email') + '\nPhone: ' + line('phone'),
-      'See the full application: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
-    ].join('\n\n')
+  const url = PropertiesService.getScriptProperties().getProperty('SLACK_WEBHOOK_URL');
+  if (!url) throw new Error('Add SLACK_WEBHOOK_URL in Project Settings > Script properties.');
+  // Escaped so an answer can't mention @channel or make a link of its own.
+  const safe = name => get(name).replace(/\s+/g, ' ').slice(0, 600)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const block = text => ({ type: 'section', text: { type: 'mrkdwn', text: text } });
+  const headline = 'New Studio application: ' + safe('first_name') + ' ' + safe('last_name') + ', ' + safe('venture');
+  UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify({
+      text: headline,
+      blocks: [
+        block(headline),
+        block('*What it does:* ' + safe('what')),
+        block('*Where it is today:* ' + safe('stage')),
+        block('*Goal for the next 6 months:* ' + safe('goal')),
+        block('<' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '|Open the Sheet>')
+      ]
+    })
   });
 }
 
-// Run this once from the editor to approve sending email and get a sample alert.
+// Run this once from the editor to approve the Slack connection and post a sample message.
 function testAlert() {
   sendAlert(name => 'TEST ' + name);
-}
-
-function save(sheet, fields, id, now, get) {
-  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
-  const absent = ['Application ID', 'Submitted'].concat(Object.keys(fields)).filter(h => !headers.includes(h));
-  if (absent.length) throw new Error(sheet.getName() + ' is missing columns: ' + absent.join(', '));
-
-  // The same application sent twice (a retry after a dropped connection) is saved once.
-  const last = sheet.getLastRow();
-  if (last > 1) {
-    const ids = sheet.getRange(2, headers.indexOf('Application ID') + 1, last - 1, 1).getValues();
-    if (ids.some(row => String(row[0]) === id)) return false;
-  }
-
-  // The leading apostrophe keeps every answer as plain text, so nothing can run as a formula.
-  const text = value => value ? "'" + value : '';
-  const row = headers.map(h =>
-    h === 'Application ID' ? text(id) : h === 'Submitted' ? now : fields[h] ? text(get(fields[h])) : '');
-  if (last === sheet.getMaxRows()) sheet.insertRowsAfter(last, 100);
-  sheet.getRange(last + 1, 1, 1, row.length).setValues([row]);
-  return true;
-}
-
-// Opening the web app URL in a browser shows this.
-function doGet() {
-  return ContentService.createTextOutput('The Plywood Studio application form is connected.');
-}
-
-function reply(result) {
-  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }
